@@ -56,7 +56,7 @@ for f in pages:
         elif u.startswith("#"):
             if f"v-{u[1:]}" not in p.ids:
                 bad.append(f"{name}: no page for {u}")
-        elif not (f.parent / unquote(u.split("#")[0])).exists():
+        elif not (f.parent / unquote(re.split("[?#]", u)[0])).exists():
             bad.append(f"{name}: missing {u}")
 
 if "--words" in sys.argv:

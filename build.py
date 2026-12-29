@@ -6,6 +6,7 @@
 
 Writing goes in content/ko and content/en. See AGENTS.md before you add anything.
 """
+import hashlib
 import html
 import json
 import re
@@ -375,6 +376,8 @@ class Site:
         self.fonts("".join(text))
 
     def shell(self, lang, title, desc, base, body, attr) -> str:
+        # the address changes with the content, so a phone never pairs a new page with an old style sheet it kept
+        v = "" if self.preview else "?v=" + hashlib.sha256(b"".join((DIST / "assets" / f).read_bytes() for f in ("style.css", "site.js", "data.js"))).hexdigest()[:8]
         search = f'<meta name="claude:search" content="{esc(UI["en"]["search"])}">' if self.preview else ""
         return f'''<!DOCTYPE html>
 <html lang="{lang}" data-base="{base}"{attr}>
@@ -386,12 +389,12 @@ class Site:
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">
 <link rel="icon" type="image/png" href="{base}assets/ui/el2.png">
-<link rel="stylesheet" href="{base}assets/style.css">
+<link rel="stylesheet" href="{base}assets/style.css{v}">
 </head>
 <body>
 {body}
-<script src="{base}assets/data.js"></script>
-<script src="{base}assets/site.js"></script>
+<script src="{base}assets/data.js{v}"></script>
+<script src="{base}assets/site.js{v}"></script>
 </body>
 </html>
 '''

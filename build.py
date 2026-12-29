@@ -388,7 +388,9 @@ class Site:
 <meta name="description" content="{esc(desc)}">
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">
-<link rel="icon" type="image/png" href="{base}assets/ui/el2.png">
+<link rel="icon" type="image/png" sizes="16x16" href="{base}assets/ui/tab-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="{base}assets/ui/tab-32.png">
+<link rel="apple-touch-icon" href="{base}assets/ui/tab-192.png">
 <link rel="stylesheet" href="{base}assets/style.css{v}">
 </head>
 <body>

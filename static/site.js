@@ -37,7 +37,7 @@ function draw(c, name, motion, frame, x, y, right) {
   c.restore();
 }
 function shade(c, x, y, w) {
-  c.fillStyle = 'rgba(12,6,16,.35)';
+  c.fillStyle = 'rgba(8,8,8,.38)';
   c.beginPath(); c.ellipse(Math.round(x), Math.round(y) - 1, w, w * .36, 0, 0, 7); c.fill();
 }
 
@@ -187,15 +187,15 @@ class Signs extends Stage {
     if (this.act !== 'idle' && this.t - this.at0 > (this.act === 'stall' ? 1.2 : m[1] / m[2] + .1)) { this.act = 'idle'; this.mark('idle'); }
   }
   paint(c) {
-    c.fillStyle = '#251a33'; c.fillRect(0, 0, this.W, this.H);
-    for (let i = 0; i < 40; i++) { c.fillStyle = i % 3 ? '#4a3a5c' : '#8f7aa8'; c.fillRect(mod(i * 97, this.W), mod(i * 31, 52), 1, 1); }
-    c.fillStyle = '#34264a'; c.fillRect(0, 66, this.W, this.H - 66);
-    c.fillStyle = '#4a3a63'; c.fillRect(0, 66, this.W, 1);
+    c.fillStyle = '#202020'; c.fillRect(0, 0, this.W, this.H);
+    for (let i = 0; i < 40; i++) { c.fillStyle = i % 3 ? '#434343' : '#858585'; c.fillRect(mod(i * 97, this.W), mod(i * 31, 52), 1, 1); }
+    c.fillStyle = '#2e2e2e'; c.fillRect(0, 66, this.W, this.H - 66);
+    c.fillStyle = '#434343'; c.fillRect(0, 66, this.W, 1);
     const gap = Math.min(70, this.W / 4), x0 = this.W / 2 - gap * 1.5;
     for (let f = 0; f < 4; f++) {
       const n = `${this.d.s}_${f}`, x = Math.round(x0 + gap * f), y = 80;
-      c.fillStyle = '#5d5470'; c.beginPath(); c.ellipse(x, y - 2, 21, 8, 0, 0, 7); c.fill();
-      c.fillStyle = f < 2 ? '#8d86a0' : '#6d6484'; c.beginPath(); c.ellipse(x, y - 4, 21, 8, 0, 0, 7); c.fill();
+      c.fillStyle = '#5a5a5a'; c.beginPath(); c.ellipse(x, y - 2, 21, 8, 0, 0, 7); c.fill();
+      c.fillStyle = f < 2 ? '#8b8b8b' : '#6a6a6a'; c.beginPath(); c.ellipse(x, y - 4, 21, 8, 0, 0, 7); c.fill();
       const act = f < 2 ? this.act : 'idle', m = ANIM[n].m[act], k = Math.floor((this.t - (f < 2 ? this.at0 : 0)) * m[2]);
       draw(c, n, act, act === 'idle' || act === 'stall' ? mod(k, m[1]) : k, x, y - 1, false);
     }
@@ -263,7 +263,7 @@ class Threads extends Stage {
   paint(c) {
     c.clearRect(0, 0, this.W, this.H);
     for (let i = 0; i < 9; i++) {
-      c.strokeStyle = i % 3 ? 'rgba(10,6,14,.8)' : 'rgba(30,22,40,.7)'; c.lineWidth = i % 4 ? 1 : 2; c.beginPath();
+      c.strokeStyle = i % 3 ? 'rgba(8,8,8,.8)' : 'rgba(26,26,26,.7)'; c.lineWidth = i % 4 ? 1 : 2; c.beginPath();
       const y0 = this.H * (.12 + .035 * i), v = .25 + i * .04;
       for (let x = -4; x <= this.W + 4; x += 3) {
         const y = y0 + Math.sin(x * .02 + this.t * v + i) * (7 + i) + Math.sin(x * .051 - this.t * v * .7 + i * 2) * 4;
@@ -346,7 +346,7 @@ class Battle extends Stage {
     for (const l of this.lines) {
       const a = l.a, b = l.b, k = l.k, full = k >= 1, y = -9;
       c.lineCap = 'butt';
-      c.strokeStyle = 'rgba(28,19,34,.7)'; c.lineWidth = 5; c.beginPath(); c.moveTo(a.x, a.y + y); c.lineTo(b.x, b.y + y); c.stroke();
+      c.strokeStyle = 'rgba(22,22,22,.7)'; c.lineWidth = 5; c.beginPath(); c.moveTo(a.x, a.y + y); c.lineTo(b.x, b.y + y); c.stroke();
       c.strokeStyle = full ? (Math.sin(this.t * 9) > 0 ? '#fff3c4' : GOLD) : '#9adf8f'; c.lineWidth = full ? 3 : 2;
       c.beginPath(); c.moveTo(a.x, a.y + y); c.lineTo(a.x + (b.x - a.x) * k, a.y + y + (b.y - a.y) * k); c.stroke();
     }
@@ -365,7 +365,7 @@ class Battle extends Stage {
         const hit = Math.floor((this.t - f.hit) * m.hit[2]);
         if (hit < m.hit[1]) draw(c, f.s, 'hit', hit, q.x, y - hop, right);
         else draw(c, f.s, 'walk', Math.floor(mod(f.d / a.stride, 1) * m.walk[1]), q.x, y - hop, right);
-        if (f.hp < f.full) { c.fillStyle = '#1c1322'; c.fillRect(Math.round(q.x) - 9, Math.round(y) - a.ch - 5, 18, 4); c.fillStyle = '#d13d2b'; c.fillRect(Math.round(q.x) - 8, Math.round(y) - a.ch - 4, Math.max(1, Math.round(16 * f.hp / f.full)), 2); }
+        if (f.hp < f.full) { c.fillStyle = '#171717'; c.fillRect(Math.round(q.x) - 9, Math.round(y) - a.ch - 5, 18, 4); c.fillStyle = '#d13d2b'; c.fillRect(Math.round(q.x) - 8, Math.round(y) - a.ch - 4, Math.max(1, Math.round(16 * f.hp / f.full)), 2); }
       }]);
     }
     all.sort((p, q) => p[0] - q[0]).forEach(p => p[1]());
@@ -379,8 +379,8 @@ class Battle extends Stage {
       const x = Math.round((l.a.x + l.b.x) / 2), y = Math.max(13, Math.round((l.a.y + l.b.y) / 2) - 44) + Math.round(Math.sin(this.t * 5));
       c.font = '15px Galmuri14, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
       const w = Math.ceil(c.measureText(this.d.full).width) + 12;
-      c.fillStyle = '#1c1322'; c.fillRect(x - w / 2 - 1, y - 11, w + 2, 22); c.fillStyle = GOLD; c.fillRect(x - w / 2, y - 10, w, 20);
-      c.fillStyle = '#1c1322'; c.fillText(this.d.full, x, y + 1);
+      c.fillStyle = '#171717'; c.fillRect(x - w / 2 - 1, y - 11, w + 2, 22); c.fillStyle = GOLD; c.fillRect(x - w / 2, y - 10, w, 20);
+      c.fillStyle = '#171717'; c.fillText(this.d.full, x, y + 1);
     }
     c.restore();
   }

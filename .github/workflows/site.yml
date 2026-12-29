@@ -1,0 +1,42 @@
+# Checks every change. Puts the site up only when this repository is public, so nothing goes out while it is private.
+name: site
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: site-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install -r requirements.txt
+      - run: python3 build.py --preview && python3 tools/check.py
+      - run: python3 build.py && python3 tools/check.py
+      - uses: actions/upload-pages-artifact@v3
+        if: github.event.repository.private == false && github.ref == 'refs/heads/main'
+        with:
+          path: dist
+  publish:
+    needs: build
+    if: github.event.repository.private == false && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.up.outputs.page_url }}
+    steps:
+      - id: up
+        uses: actions/deploy-pages@v4

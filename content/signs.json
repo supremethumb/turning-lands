@@ -1,0 +1,208 @@
+{
+ "signs": [
+  {
+   "ko": "먹수염",
+   "en": "Inkwhisker",
+   "land": "water",
+   "who_ko": "쥐. 물동굴의 꾀 많은 도둑 학자",
+   "who_en": "Rat. A clever thief and scholar of the water caves",
+   "bark_ko": "먹물, 치즈, 비밀. 셋 다 내 거야.",
+   "bark_en": "Ink, cheese and secrets. I'll take all three.",
+   "bond": 1,
+   "clash": 6
+  },
+  {
+   "ko": "진흙뿔",
+   "en": "Mudhorn",
+   "land": "earth",
+   "who_ko": "소. 겨울 끝 문턱을 지키는 묵묵한 짐꾼",
+   "who_en": "Ox. The quiet porter at the end of winter",
+   "bark_ko": "느려도 꾸준히. 내가 있는 한 관문은 안 무너져.",
+   "bark_en": "Slow and steady. The Gate won't fall on my watch.",
+   "bond": 0,
+   "clash": 7
+  },
+  {
+   "ko": "가시줄무늬",
+   "en": "Thornstripe",
+   "land": "wood",
+   "who_ko": "호랑이. 가시갈기의 피를 이은 젊은 사냥꾼",
+   "who_en": "Tiger. A young hunter of Thornmane's blood",
+   "bark_ko": "가시갈기의 피가 내게 흐른다. 오라고 해.",
+   "bark_en": "Thornmane's blood runs in me. Let them come.",
+   "bond": 11,
+   "clash": 8
+  },
+  {
+   "ko": "이끼귀",
+   "en": "Mossear",
+   "land": "wood",
+   "who_ko": "토끼. 숲길을 아는 재빠른 전령",
+   "who_en": "Rabbit. A quick messenger who knows the forest paths",
+   "bark_ko": "이 숲 길은 다 알아. 따라와!",
+   "bark_en": "I know every path in this wood. Follow me!",
+   "bond": 10,
+   "clash": 9
+  },
+  {
+   "ko": "늪새끼용",
+   "en": "Mirewyrm",
+   "land": "earth",
+   "who_ko": "용. 봄 끝 문턱을 지키는 늪의 맏이",
+   "who_en": "Dragon. Eldest of the mire, at the end of spring",
+   "bark_ko": "늪의 맏이, 대령했소. 진흙 조심하시오.",
+   "bark_en": "Eldest of the mire, at your service. Mind the mud.",
+   "bond": 9,
+   "clash": 10
+  },
+  {
+   "ko": "불똬리",
+   "en": "Embercoil",
+   "land": "fire",
+   "who_ko": "뱀. 잿더미 속에 숨는 불뱀",
+   "who_en": "Snake. A fire snake that hides in the ashes",
+   "bark_ko": "쉬익. 잿더미 속에서 기다리지.",
+   "bark_en": "Hsss. I'll wait in the ashes.",
+   "bond": 8,
+   "clash": 11
+  },
+  {
+   "ko": "불굽",
+   "en": "Flarehoof",
+   "land": "fire",
+   "who_ko": "말. 발굽마다 불똥이 튀는 질주자",
+   "who_en": "Horse. A runner with sparks at every hoof",
+   "bark_ko": "비켜! 발굽이 불타고 있다고!",
+   "bark_en": "Out of my way! My hooves are burning!",
+   "bond": 7,
+   "clash": 0
+  },
+  {
+   "ko": "흙털양",
+   "en": "Clayfleece",
+   "land": "earth",
+   "who_ko": "양. 여름 끝 문턱의 따뜻한 목동",
+   "who_en": "Goat. A warm shepherd at the end of summer",
+   "bark_ko": "따뜻한 손, 따뜻한 털. 버틸 수 있어.",
+   "bark_en": "Warm hands, warm fleece. We'll hold.",
+   "bond": 6,
+   "clash": 1
+  },
+  {
+   "ko": "쇠발",
+   "en": "Ironpaw",
+   "land": "metal",
+   "who_ko": "원숭이. 쇳조각으로 뭐든 만드는 장난꾸러기",
+   "who_en": "Monkey. A prankster who builds anything out of scrap",
+   "bark_ko": "고철만 줘, 망치를 만들어 줄게.",
+   "bark_en": "Give me scrap and I'll give you a hammer.",
+   "bond": 5,
+   "clash": 2
+  },
+  {
+   "ko": "놋볏",
+   "en": "Brasscrest",
+   "land": "metal",
+   "who_ko": "닭. 놋쇠 볏을 단 파수꾼",
+   "who_en": "Rooster. A lookout with a brass comb",
+   "bark_ko": "새벽이 온다. 오면 내가 울지.",
+   "bark_en": "Dawn is coming. I'll crow when it does.",
+   "bond": 4,
+   "clash": 3
+  },
+  {
+   "ko": "불씨개",
+   "en": "Cinderhound",
+   "land": "earth",
+   "who_ko": "개. 가을 끝 문턱에서 불씨를 지키는 사냥개",
+   "who_en": "Dog. A hound that guards the embers at the end of autumn",
+   "bark_ko": "마지막 불씨는 내가 지켜. 언제나.",
+   "bark_en": "I keep the last ember lit. Always.",
+   "bond": 3,
+   "clash": 4
+  },
+  {
+   "ko": "짠물멧돼지",
+   "en": "Brineboar",
+   "land": "water",
+   "who_ko": "돼지. 짠 늪을 헤치는 우직한 멧돼지",
+   "who_en": "Pig. A stubborn boar that ploughs through the salt marsh",
+   "bark_ko": "소금물이고 갈대고 뚫는다. 돌격!",
+   "bark_en": "Through the salt and the reeds. Charge!",
+   "bond": 2,
+   "clash": 5
+  }
+ ],
+ "suns": [
+  [
+   "wood",
+   {
+    "ko": "참나무관",
+    "en": "Oakcrown"
+   }
+  ],
+  [
+   "wood",
+   {
+    "ko": "덩굴실",
+    "en": "Vinethread"
+   }
+  ],
+  [
+   "fire",
+   {
+    "ko": "한낮불",
+    "en": "Highflame"
+   }
+  ],
+  [
+   "fire",
+   {
+    "ko": "촛불심지",
+    "en": "Candlewick"
+   }
+  ],
+  [
+   "earth",
+   {
+    "ko": "산의심장",
+    "en": "Mountainheart"
+   }
+  ],
+  [
+   "earth",
+   {
+    "ko": "밭흙",
+    "en": "Fieldloam"
+   }
+  ],
+  [
+   "metal",
+   {
+    "ko": "날선쇠",
+    "en": "Rawsteel"
+   }
+  ],
+  [
+   "metal",
+   {
+    "ko": "보석빛",
+    "en": "Jewelglint"
+   }
+  ],
+  [
+   "water",
+   {
+    "ko": "큰바다",
+    "en": "Oceanroar"
+   }
+  ],
+  [
+   "water",
+   {
+    "ko": "이슬",
+    "en": "Dewfall"
+   }
+  ]
+ ]
+}

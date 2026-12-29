@@ -1,0 +1,151 @@
+ko:
+  me: 한국어
+  site: 팁의 장부, 별자리 디펜스의 세계
+  short: 팁의 장부
+  desc: 별자리 디펜스의 다섯 땅에서 보고 들은 것을 적은 장부. 인물, 짐승, 소문, 그리고 게임 속 움직임.
+  menu: 메뉴
+  nav: {world: 땅, people: 사람들, beasts: 짐승들, rumors: 소문, motion: 움직임, story: 이야기}
+  sections:
+    world: {title: 다섯 땅, line: "바퀴 하나를 이루는 다섯 땅과, 그 처음 이야기."}
+    people: {title: 사람들, line: "만난 사람, 멀리서 본 대장, 하늘에서 내려온 별자리."}
+    beasts: {title: 짐승들, line: 길에서 만나면 먼저 비켜야 하는 것들.}
+    rumors: {title: 소문, line: 본 적은 없고 듣기만 한 것들. 어른들은 적지 말라고 했어요.}
+  groups: {ancients: 다섯 대장, folk: 길에서 만난 사람들, signs: 열두 별자리}
+  seen: 본 것
+  heard: 들은 것
+  see: 이어서 읽기
+  prev: 앞 장
+  next: 다음 장
+  suns: 열 태양의 이름
+  bond: 사이좋은
+  clash: 다투는
+  ko_only: 아직 옮기지 못한 장입니다.
+  stage_label: 게임 속 움직임
+  map_alt: 게임 속 {} 지도
+  world_alt: 다섯 땅의 지도. 북쪽 고요바다, 동쪽 가시숲, 가운데 늪지대, 서쪽 모루산맥, 남쪽 잿불땅
+  acts: {idle: 서기, walk: 걷기, attack: 공격, skill: 기술, guard: 막기, stall: 멈칫, hit: 맞기, death: 흩어짐}
+  about: 이 장부에 대하여
+  game: 게임 소개
+  making: 개발 기록
+  status: 게임은 비공개 시험 중입니다. 아직 받을 수 있는 곳이 없습니다.
+  home:
+    title: 팁의 장부
+    sub: 바퀴가 멈춘 다섯 땅에서 보고 들은 것을 적습니다. 별자리 디펜스의 세계입니다.
+    open: 첫 장 펴기
+    tap: 물가의 별자리를 눌러 보세요
+    who_t: 적는 사람은 팁이에요
+    who: |
+      늪지대 길드장 브람 나리의 조수예요. 다섯 땅 장삿길을 따라다니며, 밤마다 그날 본 것과 들은 것을 적어요.
+
+      규칙은 둘이에요. 본 것과 들은 것을 섞지 않는다. 모르면 모른다고 적는다.
+    map_t: 어디부터 갈까요
+    map: 땅 이름을 누르면 그 땅의 장이 펴집니다.
+    battle_t: 줄이 금빛이 되면 눌러 보세요
+    battle: 사이좋은 별자리 셋 쌍이 가시숲 길을 지킵니다. 싸우는 동안 둘 사이의 줄이 차오르고, 가득 차면 터뜨릴 수 있습니다.
+    motion_more: 움직임 더 보기
+    parade: 짐승을 누르면 그 짐승의 장이 펴집니다.
+    beasts_more: 짐승 열 마리 모두 보기
+    story_t: 첫째 장, 별자리 디펜스
+    story_more: 이야기 보기
+  battle: {full: 터뜨리기, label: 가시숲 길을 지키는 작은 싸움터, held: 막은 짐승, passed: 지나간 짐승, burst: 터뜨린 줄, pause: 멈추기, go: 다시 시작}
+  motion:
+    signs_t: 열두 별자리
+    signs: 왼쪽 둘은 처음 만나는 모습입니다. 오른쪽 그림자 둘은 게임에서 직접 깨워야 합니다.
+    anc_t: 다섯 대장
+    anc: 관문으로 가는 길목을 막아선 대장입니다.
+    parade_t: 짐승 행렬
+    parade: 발이 땅에서 미끄러지지 않게, 걸음 폭에 맞춰 움직입니다. 누르면 그 짐승의 장이 펴집니다.
+  story:
+    pic1: 바퀴가 멈춘 날, 대장들은 서로 등을 돌렸다
+    pic2: 부르면 내려오는 별자리 열둘
+    play: 게임은 비공개 시험 중이라 아직 받을 수 있는 곳이 없습니다. 먼저 보고 싶다면
+    play_a: 게임 소개를 읽어 보세요.
+    sealed_t: 비워 둔 장들
+    sealed: 뒤의 이야기를 적을 자리입니다. 장마다 늪지대 장터의 옛말을 하나씩 적어 두었을 뿐, 뒤 이야기의 힌트는 아닙니다. 차례도 수도 바뀔 수 있습니다.
+    nth: [둘째 장, 셋째 장, 넷째 장, 다섯째 장, 여섯째 장, 일곱째 장, 여덟째 장, 아홉째 장, 열째 장]
+    sayings:
+      - 갈대는 바람에게 길을 묻지 않는다.
+      - 배를 고치려면 먼저 배를 세워라.
+      - 소금은 녹아도 맛은 남는다.
+      - 돌다리는 건넌 사람이 센다.
+      - 언덕은 오른 사람에게만 낮다.
+      - 씨앗은 제 나무를 본 적이 없다.
+      - 우물은 서두르는 사람에게 깊다.
+      - 달팽이도 장에 간다. 장날을 안다면.
+      - 책을 덮을 때는 손가락 하나를 끼워 둬라.
+en:
+  me: English
+  site: "Tibb's Ledger, the world of The Turning Lands"
+  short: Tibb's Ledger
+  desc: What was seen and heard in the five lands of The Turning Lands. People, beasts, rumours, and how they move in the game.
+  search: "An illustrated world book for the pixel tower defence game The Turning Lands (별자리 디펜스), written as a ledger kept by an apprentice called Tibb. Read about five lands, five Ancients, twelve Starsigns, beasts and rumours in Korean or English. Pixel sprites walk and fight on the game's own maps, and there is a small playable battlefield. It has a sunset pixel sky and lined paper pages."
+  menu: Menu
+  nav: {world: Lands, people: People, beasts: Beasts, rumors: Rumours, motion: Motion, story: Story}
+  sections:
+    world: {title: Five lands, line: "Five lands that make one Wheel, and the story of how it began."}
+    people: {title: People, line: "People I met, Ancients I saw from far away, and Starsigns that came down from the sky."}
+    beasts: {title: Beasts, line: "If you meet one on the road, you are the one who steps aside."}
+    rumors: {title: Rumours, line: "Things I have only heard about. The grown-ups told me not to write them down."}
+  groups: {ancients: The five Ancients, folk: People on the road, signs: The twelve Starsigns}
+  seen: Seen
+  heard: Heard
+  see: Read next
+  prev: Previous
+  next: Next
+  suns: The names of the ten Suns
+  bond: Gets along with
+  clash: Quarrels with
+  ko_only: This page has not been translated yet.
+  stage_label: Animation from the game
+  map_alt: "Map of {} in the game"
+  world_alt: "Map of the five lands. The Hushing Deep in the north, Thornwild in the east, the Mirelands in the centre, Anvilspine in the west, Cinderreach in the south"
+  acts: {idle: Stand, walk: Walk, attack: Attack, skill: Skill, guard: Guard, stall: Falter, hit: Hit, death: Scatter}
+  about: About this ledger
+  game: Game introduction (Korean)
+  making: Development notes (Korean)
+  status: The game is in closed testing. There is no open download yet.
+  home:
+    title: Tibb's Ledger
+    sub: What I saw and heard in five lands where the Wheel has stopped. This is the world of The Turning Lands.
+    open: Open the first page
+    tap: Tap a Starsign by the water
+    who_t: Tibb is the one writing
+    who: |
+      I am apprentice to Master Bramm, guildmaster of the Mirelands. I follow the trade roads through all five lands, and every night I write down what I saw and heard.
+
+      There are two rules. Do not mix what you saw with what you heard. If you do not know, write that you do not know.
+    map_t: Where shall we go first?
+    map: Tap a land to open its page.
+    battle_t: When a line turns gold, tap it
+    battle: Three pairs of Starsigns that get along are holding a road in Thornwild. The line between each pair fills while they fight, and a full line can be burst.
+    motion_more: See more of them move
+    parade: Tap a beast to open its page.
+    beasts_more: See all ten beasts
+    story_t: "Chapter one: The Turning Lands"
+    story_more: Read the story
+  battle: {full: Burst, label: A small battlefield on a road in Thornwild, held: Held back, passed: Got past, burst: Lines burst, pause: Pause, go: Start again}
+  motion:
+    signs_t: The twelve Starsigns
+    signs: The two on the left are how you first meet them. The two shadows on the right are yours to wake in the game.
+    anc_t: The five Ancients
+    anc: Each one holds the road to the Gate.
+    parade_t: A parade of beasts
+    parade: Each one moves by the length of its own stride, so no foot slips on the ground. Tap a beast to open its page.
+  story:
+    pic1: The day the Wheel stopped, the Ancients turned their backs on one another
+    pic2: Twelve Starsigns that come down when they are called
+    play: The game is in closed testing, so there is no open download yet. To see it first,
+    play_a: read the game introduction (in Korean).
+    sealed_t: Pages left blank
+    sealed: Room for the stories that come after. Each page has only an old saying from the marsh market on it. They are not hints. The order and the number may change.
+    nth: [Chapter two, Chapter three, Chapter four, Chapter five, Chapter six, Chapter seven, Chapter eight, Chapter nine, Chapter ten]
+    sayings:
+      - The reed does not ask the wind for directions.
+      - To mend a boat, first stop the boat.
+      - Salt dissolves. The taste stays.
+      - It is those who crossed who count the stepping stones.
+      - A hill is low only to the one who has climbed it.
+      - No seed has ever seen its own tree.
+      - The well is deepest for the one in a hurry.
+      - Even a snail gets to market, if it knows the market day.
+      - When you close a book, leave one finger in it.

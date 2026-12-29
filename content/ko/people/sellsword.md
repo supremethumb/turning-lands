@@ -5,7 +5,6 @@ line: 이름 칸을 비워 달라고 한 유일한 손님.
 group: folk
 land: metal
 scene: campfire
-art: sellsword
 face: sellsword
 sprite: w_sellsword
 order: 13

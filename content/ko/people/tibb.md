@@ -5,7 +5,6 @@ line: 동전 하나까지 다 적는 조수.
 group: folk
 land: earth
 scene: ledger
-art: tibb
 face: tibb
 order: 8
 seen:

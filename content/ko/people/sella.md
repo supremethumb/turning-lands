@@ -5,7 +5,6 @@ line: 노래로 적는 나라에서, 혼자 음이 틀리는 사람.
 group: folk
 land: water
 scene: choir
-art: sella
 face: sella
 sprite: w_sella
 order: 14

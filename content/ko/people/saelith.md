@@ -5,7 +5,6 @@ line: 한 번도 가시가 돋은 적 없다는 사람.
 group: folk
 land: wood
 scene: hunter
-art: saelith
 face: saelith
 sprite: w_saelith
 order: 9

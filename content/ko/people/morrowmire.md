@@ -5,7 +5,6 @@ line: 날지 않는 용. 떨어지는 것을 붙드는 용.
 group: ancients
 land: earth
 scene: dragon
-art: morrowmire
 face: dragon
 sprite: leader_dragon
 order: 3
@@ -15,7 +14,7 @@ seen:
 heard:
   - 소, 용, 양, 개. 별자리 넷이 그 용의 아이들이래요.
   - 늪에 떨어뜨린 물건은 언젠가 다시 떠오른대요. 제 신발은 아직이에요.
-see: [world/mirelands, signs]
+see: [world/mirelands, people/starsigns]
 ---
 비늘 사이에 갈대가 자라고 조개껍데기가 박혀 있어요. 움직이면 땅이 같이 움직여요. 그래서 늪지대 집은 다 기둥 위에 지어요.
 

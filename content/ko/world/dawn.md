@@ -10,7 +10,7 @@ seen:
 heard:
   - 바퀴는 못 고친다는 사람이 셋, 고쳐 본 사람이 없을 뿐이라는 사람이 하나.
   - 바퀴가 돌던 때를 안다는 할아버지가 있는데, 말할 때마다 해가 뜨던 쪽이 바뀌어요.
-see: [world/thornwild, signs]
+see: [world/thornwild, people/starsigns]
 ---
 처음에는 둘뿐이었대요. 빛인 루멘, 어둠인 움브라. 둘은 싸우지 않았어요. 그냥 섞였어요.
 

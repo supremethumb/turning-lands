@@ -5,7 +5,6 @@ line: 이자를 받지 않는 돈 장수.
 group: folk
 land: earth
 scene: market
-art: bramm
 face: bramm
 sprite: w_bramm
 order: 7

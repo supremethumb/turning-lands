@@ -14,7 +14,7 @@
 
 ## 글 한 장 더하는 법
 
-1. `content/ko/<갈래>/<이름>.md`를 만듭니다. 갈래는 `signs`(별자리), `people`(사람들), `beasts`(짐승들), `world`(땅), `rumors`(소문), `games`(게임)입니다.
+1. `content/ko/<갈래>/<이름>.md`를 만듭니다. 갈래는 `world`(땅), `people`(사람들), `beasts`(짐승들), `rumors`(소문)입니다.
 2. 영어는 `content/en/<갈래>/<이름>.md`입니다. 비워 두면 영어판에 한국어가 나오고 "아직 옮기지 못한 장"이라고 적힙니다. 영어 파일에는 `title`, `sub`, `line`, `quote`, `seen`, `heard`만 적으면 되고 나머지는 한국어 파일을 따릅니다.
 3. `python3 build.py && python3 tools/check.py --words <금칙어 파일>`을 돌립니다.
 4. 가지를 따서 PR을 만들고 주인이 보고 합칩니다.
@@ -25,7 +25,6 @@ title: 쇠갑충
 sub: 모루산맥
 line: 급소를 찾지 마라. 없다.
 land: metal
-art: ironbeetle
 sprite: e_anvil_metal
 map: third_gate
 order: 5
@@ -42,31 +41,12 @@ see: [world/anvilspine, beasts/mirror-mask]
 | --- | --- |
 | `line` | 카드에 나오는 한 줄. 스무 자 안팎 |
 | `land` | wood, fire, earth, metal, water. 색이 정해집니다 |
-| `art` | `assets/art/`의 큰 원화. 장 맨 위에 크게 서고, 목록에도 이 그림이 나옵니다. 인물, 별자리, 짐승은 꼭 있어야 합니다 |
-| `scene` | `assets/scene/`의 넓은 그림. 있으면 장 맨 위가 이 그림이 됩니다 |
-| `face` | `assets/face/`의 얼굴. 첫 화면에서 고르는 작은 그림 |
+| `scene` | `assets/scene/`의 그림. 짐승은 없어도 됩니다 |
+| `face` | `assets/face/`의 얼굴 |
 | `sprite`, `map` | `assets/anim/anim.json`에 있는 움직임과 `assets/map/roads.json`에 있는 길 |
-| `group` | 사람들만. ancients, folk |
-| `games` | 나오는 게임. `[turning-lands, 다른 게임]`처럼 적습니다. 없으면 별자리 디펜스입니다 |
+| `group` | 사람들만. ancients, folk, signs |
 | `order` | 차례 |
 | `see` | 이어서 읽을 장 |
-
-## 그림이 먼저
-
-- 이 사이트의 주인공은 인물과 그림입니다. 새 인물이나 짐승은 **그림이 있을 때** 올립니다.
-- 한 화면에서 제일 큰 것은 그림이어야 합니다. 설명은 그림 아래에 짧게 씁니다.
-- `assets/art/`의 이름은 `이름_자세.webp`입니다. `_0`이 서 있는 모습, `_1`이 걷는 모습, `_2`가 덤비는 모습입니다. 별자리만 `_0`부터 `_3`이 자라는 모습이고 `b`가 붙으면 공격입니다. 크기와 발 자리는 `art.json`에 있어서 자세가 바뀌어도 자리가 흔들리지 않습니다.
-
-## 다른 게임이 들어올 때
-
-장르가 달라도 코드는 고치지 않습니다. 공개하기로 정한 게임만 올립니다.
-
-1. `content/ko/games/<이름>.md`와 영어 파일을 만듭니다. `genre`, `status`, `platform`, `scene`, `cast`(앞에 세울 인물 넷까지), 있으면 `page`(소개 주소)와 `making`(개발 기록 주소)을 적습니다.
-2. 처음 나오는 장르면 `content/ui.yml`의 `genres`에 한국어와 영어 이름을 한 줄씩 더합니다.
-3. 그 게임에 나오는 인물, 짐승, 땅의 글에 `games:` 줄을 적습니다. 여러 게임에 나오면 여럿을 적습니다.
-4. 게임 장에는 그 게임에 나오는 이들이 저절로 모입니다. 게임이 둘이 되면 목록 위에 게임과 장르로 고르는 단추도 저절로 생깁니다.
-
-새 갈래(배, 요리, 무대 같은 것)가 필요하면 `content/site.yml`에 한 줄, `content/ko/<갈래>/` 폴더, `content/ui.yml`의 `nav`와 `sections`에 이름을 더합니다. 갈래의 첫머리 글은 `_intro.md`에 씁니다.
 
 ## 팁의 말투
 
@@ -79,8 +59,7 @@ see: [world/anvilspine, beasts/mirror-mask]
 
 ## 그림과 움직임
 
-- 게임에 있는 그림과 그 원화만 씁니다. 움직이는 것은 게임의 픽셀 그림 그대로입니다. 새로 그리지 않습니다.
-- 글이 그림과 어긋나면 그림(게임)에 맞춰 글을 고칩니다.
+- 게임에 있는 그림만 씁니다. 움직이는 것은 게임의 픽셀 그림 그대로입니다. 새로 그리지 않습니다.
 - 빠르기, 걸음 폭, 발 자리는 게임의 숫자(`anim.json`)를 따릅니다. 픽셀은 정수배로만 키웁니다.
 - 새 그림은 먼저 주인의 목록에 올려 확인한 뒤 넣습니다. 감춘 모습은 속을 지운 그림자 파일로만 넣습니다.
 - 남이 만든 것을 넣으면 조건을 확인하고 `NOTICE.md`에 적습니다.

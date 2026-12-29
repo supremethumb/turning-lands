@@ -1,0 +1,16 @@
+# What the site is made of. A new kind of page (ships, recipes, stages...) is one line under sections and nav,
+# a folder in content/ko and content/en, and its words in ui.yml under nav and sections.
+sections:
+  - {id: world}
+  - {id: people, groups: [ancients, folk, signs]}
+  - {id: beasts, parade: true}
+  - {id: rumors}
+nav: [world, people, beasts, rumors, motion, story]
+
+# Every game, of any genre. Add one here and its genre's name in ui.yml, then write "games: [its-name]" on its pages.
+# While there is one game nothing shows. With two, each list gets buttons to pick a game by itself.
+games:
+  turning-lands: {genre: tower-defense, ko: 별자리 디펜스, en: The Turning Lands}
+
+# A page with no "games:" line belongs to this one.
+default_game: turning-lands

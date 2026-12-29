@@ -19,9 +19,13 @@ from fontTools import subset
 
 ROOT = Path(__file__).resolve().parent
 DIST = ROOT / "dist"
-SECTIONS = ["world", "people", "beasts", "rumors"]
+SITE = yaml.safe_load((ROOT / "content/site.yml").read_text())
+SECTION = {s["id"]: s for s in SITE["sections"]}
+SECTIONS = list(SECTION)
+ART = json.loads((ROOT / "assets/art/art.json").read_text())
 SIGNS = json.loads((ROOT / "content/signs.json").read_text())
 UI = yaml.safe_load((ROOT / "content/ui.yml").read_text())
+BACK = {"wood": "forest", "fire": "ash", "earth": "mire", "metal": "peaks", "water": "deep"}
 BLOG = "https://supremethumb.github.io/00_lab/projects/turning-lands/"
 FACES = {p.stem for p in (ROOT / "assets/face").glob("*.webp")}
 
@@ -69,6 +73,9 @@ class Site:
                 for s in p.get("see", []):
                     if s not in self.pages["ko"]:
                         raise SystemExit(f"{pid}: see -> {s} does not exist")
+                for g in p.get("games", []):
+                    if g not in SITE["games"]:
+                        raise SystemExit(f"{pid}: {g} is not one of the games in site.yml")
 
     # --- addresses -------------------------------------------------------------------------------
     def url(self, pid: str, lang: str) -> str:
@@ -99,6 +106,46 @@ class Site:
         return (f'<figure class="stage stage-{kind}" data-stage="{kind}"{d}><div class="screen"><canvas role="img" aria-label="{label}"></canvas></div>'
                 + (self.acts(acts, t) if acts else "") + "</figure>")
 
+    def fig(self, art: str, poses: dict, shape: float, alt="") -> str:
+        """An original picture in a box whose width is `shape` times its height. poses: {act: [picture, ...]}.
+        Every pose keeps the same size and the same feet, and the box is wide enough for the widest one."""
+        names = list(dict.fromkeys(n for ns in poses.values() for n in ns))
+        m = {n: ART[f"{art}_{n}"] for n in names}
+        left = max(w * x for _, _, w, _, x in m.values())
+        right = max(w * (1 - x) for _, _, w, _, x in m.values())
+        k = min(.94 / (left + right), .88 / shape / max(h for _, _, _, h, _ in m.values()))
+        foot = .5 + (left - right) / 2 * k
+        out = "".join(f'<img{" class=on" if i == 0 else ""} data-n="{n}" src="{self.asset(f"art/{art}_{n}.webp")}" alt="{esc(alt) if i == 0 else ""}" width="{iw}" height="{ih}" '
+                      f'style="width:{w * k * 100:.1f}%;left:{(foot - w * x * k) * 100:.1f}%">' for i, (n, (iw, ih, w, _, x)) in enumerate(m.items()))
+        under = m[names[0]][2] * k * 80
+        return f'<span class="fig" style="--under:{under:.1f}%;--foot:{foot * 100 - under / 2:.1f}%" data-poses="{esc(json.dumps(poses))}">{out}</span>'
+
+    def original(self, p: dict, t: dict, land: str, home: str) -> str:
+        """The original picture in the frame, the game's own small moving one behind a button."""
+        art = p["id"].split("/")[1]
+        lead = p["sprite"].startswith("leader")
+        poses = {"idle": ["0"], "attack": ["1"], "skill": ["2"]} if lead else {"idle": ["0"], "walk": ["1", "0", "2", "0"]}
+        acts = ["idle", "attack", "skill", "guard"] if lead else ["idle", "walk", "attack"]
+        out = self.stage("gate" if lead else "road", acts, t, s=p["sprite"], map=home)
+        out = out.replace('<div class="screen">', f'<div class="screen"><span class="art"><img class="back" src="{self.asset(f"scene/{BACK[land]}.webp")}" alt="" width="1200" height="675">{self.fig(art, poses, 1.12, p["title"])}</span>', 1)
+        for a in acts:
+            if a not in poses:
+                out = out.replace(f'data-act="{a}"', f'data-act="{a}" data-only="game"')
+        swap = f'<button type="button" class="swap" data-swap data-on="{esc(t["as_art"])}" data-off="{esc(t["as_game"])}">{esc(t["as_game"])}</button>'
+        return out.replace('class="stage ', 'class="stage drawn ', 1).replace("</div></figure>", swap + "</div></figure>")
+
+    def tags(self, p: dict) -> list[str]:
+        return p.get("games") or [SITE["default_game"]]
+
+    def filters(self, rows: list[dict], lang: str) -> str:
+        """Buttons that show one game's pages. They appear by themselves when a list holds more than one game."""
+        games = [g for g in SITE["games"] if any(g in self.tags(p) for p in rows)]
+        if len(games) < 2:
+            return ""
+        t = UI[lang]
+        return ('<div class="band filter"><div class="acts">' + f'<button type="button" data-filter="" aria-pressed="true">{esc(t["all"])}</button>'
+                + "".join(f'<button type="button" data-filter="{g}" aria-pressed="false">{esc(SITE["games"][g][lang])}, {esc(t["genres"][SITE["games"][g]["genre"]])}</button>' for g in games) + "</div></div>")
+
     def card(self, p: dict, lang: str) -> str:
         face = p.get("face")
         sprite = p.get("sprite")
@@ -110,7 +157,7 @@ class Site:
             pic = f'<img src="{self.asset(f"scene/{p["scene"]}.webp")}" alt="" width="1200" height="675" loading="lazy">'
         else:
             pic = ""
-        return (f'<a class="card land-{p.get("land", "none")}" href="{self.url(p["id"], lang)}">{pic}'
+        return (f'<a class="card land-{p.get("land", "none")}" data-games="{" ".join(self.tags(p))}" href="{self.url(p["id"], lang)}">{pic}'
                 f'<span class="t"><b>{esc(p["title"])}</b><span>{esc(p["line"])}</span></span></a>')
 
     def notes(self, p: dict, t: dict) -> str:
@@ -129,7 +176,7 @@ class Site:
             for i, s in enumerate(SIGNS["signs"]):
                 b = SIGNS["signs"][s["bond"]][lang]
                 c = SIGNS["signs"][s["clash"]][lang]
-                out.append(f'<li class="sign land-{s["land"]}"><button type="button" class="still" data-still="b{i:02d}_1" data-play="attack" aria-label="{esc(s[lang])}"><canvas></canvas></button>'
+                out.append(f'<li class="sign land-{s["land"]}"><button type="button" class="tile" data-touch="attack" aria-label="{esc(s[lang])}">{self.fig(f"s{i:02d}", {"idle": ["1"], "attack": ["1b"]}, 1)}</button>'
                            f'<div><h3>{esc(s[lang])}</h3><p class="who">{esc(s["who_" + lang])}</p><p class="say">{esc(s["bark_" + lang])}</p>'
                            f'<p class="ties"><span>{esc(t["bond"])} <b>{esc(b)}</b></span> <span>{esc(t["clash"])} <b>{esc(c)}</b></span></p></div></li>')
             return f'<section><ol class="signs">{"".join(out)}</ol></section>'
@@ -151,15 +198,16 @@ class Site:
             head = (f'<header class="plate"><img src="{self.asset(f"scene/{p["scene"]}.webp")}" alt="" width="1200" height="675">{over}{top}</header>')
         side = ""
         if p.get("sprite") and not beast:
+            home = {"wood": "thornwild", "fire": "ember_road", "earth": "marsh", "metal": "third_gate", "water": "twin_bridges"}[land]
             if p["sprite"].startswith("leader"):
-                side = self.stage("gate", ["idle", "attack", "skill", "guard"], t, s=p["sprite"], map=self.pages["ko"][p["see"][0]].get("map", ""))
-            else:
-                home = {"wood": "thornwild", "fire": "ember_road", "earth": "marsh", "metal": "third_gate", "water": "twin_bridges"}[land]
-                side = self.stage("road", ["idle", "walk", "attack"], t, s=p["sprite"], map=home)
+                home = self.pages["ko"][p["see"][0]].get("map", "")
+            side = self.original(p, t, land, home)
         elif sec == "world" and p.get("map"):
             side = f'<figure class="map"><img class="px" src="{self.asset(f"map/{p["map"]}.png")}" alt="{esc(t["map_alt"].format(p["title"]))}" width="480" height="270"></figure>'
         elif p.get("face"):
-            side = f'<figure class="face"><img src="{self.asset(f"face/{p["face"]}.webp")}" alt="" width="180" height="180"></figure>'
+            name = p["id"].split("/")[1] + "_0"
+            pic, w, h = (f"art/{name}.webp", *ART[name]) if name in ART else (f'face/{p["face"]}.webp', 180, 180)
+            side = f'<figure class="face"><img src="{self.asset(pic)}" alt="" width="{w}" height="{h}"></figure>'
         quote = f'<blockquote class="pact">{esc(p["quote"])}</blockquote>' if p.get("quote") else ""
         ko_only = f'<p class="konly">{esc(t["ko_only"])}</p>' if p["real"] != lang else ""
         rows = self.of(sec, lang)
@@ -181,13 +229,13 @@ class Site:
         t = UI[lang]
         s = t["sections"][sec]
         rows = self.of(sec, lang)
-        out = f'<header class="title"><h1>{esc(s["title"])}</h1><p>{esc(s["line"])}</p></header>'
-        if sec == "people":
-            for g in ("ancients", "folk", "signs"):
+        out = f'<header class="title"><h1>{esc(s["title"])}</h1><p>{esc(s["line"])}</p></header>' + self.filters(rows, lang)
+        if SECTION[sec].get("groups"):
+            for g in SECTION[sec]["groups"]:
                 out += f'<section class="band"><h2>{esc(t["groups"][g])}</h2><div class="cards">' + "".join(
                     self.card(p, lang) for p in rows if p["group"] == g) + "</div></section>"
         else:
-            if sec == "beasts":
+            if SECTION[sec].get("parade"):
                 out += self.stage("parade", [], t, map="ember_road", go=json.dumps({p["sprite"]: self.url(p["id"], lang) for p in rows}))
             out += '<section class="band"><div class="cards">' + "".join(self.card(p, lang) for p in rows) + "</div></section>"
         return f'<div class="list list-{sec}">{out}</div>'
@@ -282,8 +330,7 @@ class Site:
 
     def top(self, pid: str, lang: str) -> str:
         t = UI[lang]
-        nav = [("world", None), ("people", None), ("beasts", None), ("rumors", None), ("motion", None), ("story", None)]
-        links = "".join(f'<a href="{self.url(k, lang)}"{" aria-current=page" if pid.split("/")[0] == k else ""}>{esc(t["nav"][k])}</a>' for k, _ in nav)
+        links = "".join(f'<a href="{self.url(k, lang)}"{" aria-current=page" if pid.split("/")[0] == k else ""}>{esc(t["nav"][k])}</a>' for k in SITE["nav"])
         other = "en" if lang == "ko" else "ko"
         return (f'<header class="bar"><a class="mark" href="{self.url("home", lang)}">{esc(t["short"])}</a><nav aria-label="{esc(t["menu"])}">{links}</nav>'
                 f'<a class="lang" lang="{other}" href="{self.url(pid, other)}">{esc(UI[other]["me"])}</a></header>')

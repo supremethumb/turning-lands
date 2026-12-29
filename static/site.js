@@ -58,6 +58,17 @@ function road(name) {
   return (roadCache[name] = { len, pos, right: d => pos(d + 7).x > pos(d - 7).x });
 }
 
+/* An original picture: one image for each pose, all of them already in place. A motion of several poses goes round. */
+class Fig {
+  constructor(el) { this.imgs = [...el.querySelectorAll('img')]; this.poses = JSON.parse(el.dataset.poses); }
+  show(act) {
+    const list = this.poses[act] || this.poses.idle; let i = 0;
+    const put = () => this.imgs.forEach(m => m.classList.toggle('on', m.dataset.n === list[i]));
+    clearInterval(this.timer); put();
+    if (list.length > 1) this.timer = setInterval(() => { i = (i + 1) % list.length; put(); }, 190);
+  }
+}
+
 const stages = [];
 class Stage {
   constructor(el) {
@@ -65,11 +76,17 @@ class Stage {
     this.c = this.canvas.getContext('2d'); this.t = 0; this.seen = false; this.dirty = true;
     this.H = 96; this.scale = 3;
     el.querySelectorAll('[data-act]').forEach(b => b.addEventListener('click', () => { this.press(b.dataset.act, b); this.touched = true; this.dirty = true; }));
+    const art = el.classList.contains('drawn') && el.querySelector('.fig');
     this.setup();
+    if (art) {
+      this.fig = new Fig(art); this.press('idle');
+      const b = el.querySelector('[data-swap]');
+      b.addEventListener('click', () => { const on = el.classList.toggle('drawn'); b.textContent = on ? b.dataset.off : b.dataset.on; this.press('idle'); this.dirty = true; });
+    }
   }
   setup() {}
   press() {}
-  mark(act) { this.el.querySelectorAll('.acts [data-act]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.act === act))); }
+  mark(act) { this.el.querySelectorAll('.acts [data-act]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.act === act))); if (this.fig) this.fig.show(act); }
   size() {
     const box = this.canvas.parentElement.clientWidth;
     if (!box) return;
@@ -391,6 +408,20 @@ function wake(scope) {
     if (el._stage) { el._stage.size(); return; }
     const s = new (el.dataset.still ? Still : KINDS[el.dataset.stage])(el);
     el._stage = s; stages.push(s); s.size(); watch.observe(el);
+  });
+  scope.querySelectorAll('[data-touch]').forEach(b => {
+    if (b._on) return; b._on = true;
+    const f = new Fig(b.querySelector('.fig'));
+    b.addEventListener('click', () => { f.show(b.dataset.touch); clearTimeout(b._t); b._t = setTimeout(() => f.show('idle'), 800); });
+  });
+  scope.querySelectorAll('[data-filter]').forEach(b => {
+    if (b._on) return; b._on = true;
+    b.addEventListener('click', () => {
+      b.parentElement.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+      const list = b.closest('.list'), g = b.dataset.filter;
+      list.querySelectorAll('.card').forEach(c => { c.hidden = !!g && !c.dataset.games.split(' ').includes(g); });
+      list.querySelectorAll('section.band').forEach(x => { x.hidden = !x.querySelector('.card:not([hidden])'); });
+    });
   });
   scope.querySelectorAll('.picker').forEach(p => {
     if (p._on) return; p._on = true;

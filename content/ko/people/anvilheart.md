@@ -5,6 +5,7 @@ line: 두 번 말하지 않고, 두 번 치지 않는다.
 group: ancients
 land: metal
 scene: golem
+art: anvilheart
 face: golem
 sprite: leader_golem
 order: 4

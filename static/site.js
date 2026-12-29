@@ -210,32 +210,6 @@ class Parade extends Stage {
   }
 }
 
-/* The Starsigns sitting by the water under the title. */
-class Shore extends Stage {
-  setup() {
-    this.H = 58; this.scale = 2; this.play = {};
-    this.barks = JSON.parse(this.d.barks); this.names = JSON.parse(this.d.names);
-    this.say = this.el.querySelector('.bark'); this.canvas.classList.add('tap');
-    this.canvas.addEventListener('click', e => {
-      const q = this.at(e), i = Math.floor((q.x - this.x0 + this.gap / 2) / this.gap);
-      if (i < 0 || i >= this.n) return;
-      const k = this.first + i;
-      this.play[k] = this.t; this.say.textContent = `${this.names[k]}: ${this.barks[k]}`; this.dirty = true;
-    });
-  }
-  paint(c) {
-    this.n = Math.min(12, Math.floor(this.W / 30)); this.first = 0;
-    this.gap = Math.min(46, this.W / this.n); this.x0 = this.W / 2 - this.gap * (this.n - 1) / 2;
-    c.clearRect(0, 0, this.W, this.H);
-    for (let i = 0; i < this.n; i++) {
-      const k = this.first + i, s = `b${String(k).padStart(2, '0')}_1`, x = this.x0 + this.gap * i, y = this.H - 3 - (i % 2) * 3;
-      const since = this.t - (this.play[k] ?? -9), m = ANIM[s].m.attack, on = since * m[2] < m[1];
-      shade(c, x, y, 12);
-      draw(c, s, on ? 'attack' : 'idle', on ? Math.floor(since * m[2]) : mod(Math.floor(this.t * 4 + k * 1.7), 4), x, y, x < this.W / 2);
-    }
-  }
-}
-
 /* Black threads drifting. Nothing else is ever drawn here. */
 class Threads extends Stage {
   size() {
@@ -369,30 +343,54 @@ class Battle extends Stage {
   }
 }
 
-/* A small standing sprite on a card. */
-class Still extends Stage {
-  setup() {
-    this.s0 = this.d.still; this.a = ANIM[this.s0]; this.H = Math.max(40, this.a.ch + 6); this.m = this.a.m.idle ? 'idle' : 'walk'; this.at0 = -9;
-    if (this.d.play) this.el.addEventListener('click', () => { this.at0 = this.t; this.dirty = true; });
-  }
-  size() { this.W = this.a.cw + 4; this.canvas.width = this.W; this.canvas.height = this.H; this.canvas.style.width = `${this.W * 2}px`; this.dirty = true; }
-  paint(c) {
-    c.clearRect(0, 0, this.W, this.H);
-    const p = this.d.play && this.a.m[this.d.play], since = (this.t - this.at0) * (p ? p[2] : 0), on = p && since < p[1], m = this.a.m[on ? this.d.play : this.m];
-    shade(c, this.a.ax + 2, this.H - 2, this.a.cw * .2);
-    draw(c, this.s0, on ? this.d.play : this.m, on ? Math.floor(since) : mod(Math.floor(this.t * m[2] * (this.m === 'walk' ? .6 : 1)), m[1]), this.a.ax + 2, this.H - 2, false);
-  }
+/* Big figures. A press shows the last pose for a moment; people and beasts step in place by themselves. */
+function poke(el) {
+  el.classList.add('act'); clearTimeout(el._rest);
+  el._rest = setTimeout(() => el.classList.remove('act'), 1100);
+}
+const steps = new Set();
+setInterval(() => { if (!CALM.matches) steps.forEach(el => el.classList.toggle('step')); }, 420);
+const inView = new IntersectionObserver(list => list.forEach(e => {
+  if (e.isIntersecting) steps.add(e.target); else { steps.delete(e.target); e.target.classList.remove('step'); }
+}));
+/* Without a mouse there is no hover, so whoever is in the middle of the screen moves. */
+const middle = matchMedia('(hover: none)').matches && !CALM.matches
+  ? new IntersectionObserver(list => list.forEach(e => e.target.classList.toggle('near', e.isIntersecting)), { rootMargin: '-42% 0px -42% 0px' }) : null;
+function people(scope) {
+  scope.querySelectorAll('.show').forEach(b => { b.addEventListener('click', () => poke(b)); if (b.dataset.walk !== undefined) inView.observe(b); });
+  if (middle) scope.querySelectorAll('.posters:not(.small) .poster').forEach(p => middle.observe(p));
+  scope.querySelectorAll('.lineup').forEach(l => {
+    const say = l.parentElement.querySelector('.bark');
+    l.querySelectorAll('button').forEach(b => b.addEventListener('click', () => { say.textContent = `${b.dataset.name}: ${b.dataset.bark}`; poke(b); }));
+  });
+  scope.querySelectorAll('.select').forEach(s => {
+    const all = [...s.querySelectorAll('[data-who]')], panels = [...s.querySelectorAll('.panel')];
+    all.forEach(b => b.addEventListener('click', () => {
+      all.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+      panels.forEach(p => { p.hidden = p.dataset.panel !== b.dataset.who; });
+      const box = s.querySelector('.panels').getBoundingClientRect();
+      if (box.top < 0 || box.top > innerHeight * .6) s.querySelector('.panels').scrollIntoView({ block: 'nearest', behavior: CALM.matches ? 'auto' : 'smooth' });
+    }));
+  });
+  scope.querySelectorAll('.sift').forEach(s => {
+    const all = [...s.querySelectorAll('button')], list = s.closest('.list');
+    all.forEach(b => b.addEventListener('click', () => {
+      all.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+      list.querySelectorAll('[data-tags]').forEach(p => { p.hidden = !!b.dataset.sift && !p.dataset.tags.split(' ').includes(b.dataset.sift); });
+    }));
+  });
 }
 
-const KINDS = { road: Road, river: River, gate: Gate, signs: Signs, parade: Parade, shore: Shore, threads: Threads, battle: Battle };
+const KINDS = { road: Road, river: River, gate: Gate, signs: Signs, parade: Parade, threads: Threads, battle: Battle };
 const watch = new IntersectionObserver(list => list.forEach(e => { const s = e.target._stage; if (s) { s.seen = e.isIntersecting; if (s.seen) s.size(); } }), { rootMargin: '80px' });
 function wake(scope) {
-  scope.querySelectorAll('[data-stage],[data-still]').forEach(el => {
+  if (!scope._up) { scope._up = true; people(scope); }
+  scope.querySelectorAll('[data-stage]').forEach(el => {
     if (el._stage) { el._stage.size(); return; }
-    const s = new (el.dataset.still ? Still : KINDS[el.dataset.stage])(el);
+    const s = new KINDS[el.dataset.stage](el);
     el._stage = s; stages.push(s); s.size(); watch.observe(el);
   });
-  scope.querySelectorAll('.picker').forEach(p => {
+  scope.querySelectorAll('.picker[data-for]').forEach(p => {
     if (p._on) return; p._on = true;
     const all = [...p.querySelectorAll('button')], st = document.querySelector(`[data-id="${p.dataset.for}"]`)._stage;
     const pick = b => {

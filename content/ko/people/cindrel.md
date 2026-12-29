@@ -5,6 +5,7 @@ line: 대장을 기다리지 않는다고 말하는 사람.
 group: folk
 land: fire
 scene: ash
+art: cindrel
 face: cindrel
 sprite: w_cindrel
 order: 12

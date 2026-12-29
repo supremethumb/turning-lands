@@ -5,6 +5,7 @@ line: 걸은 자리마다 싹이 돋는 호랑이.
 group: ancients
 land: wood
 scene: tiger
+art: thornmane
 face: tiger
 sprite: leader_tiger
 order: 1

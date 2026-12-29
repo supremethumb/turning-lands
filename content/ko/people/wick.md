@@ -5,6 +5,7 @@ line: 기다리지 않아도 대장은 온다고 배운 사제.
 group: folk
 land: fire
 scene: keeper
+art: wick
 face: wick
 order: 11
 seen:

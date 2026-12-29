@@ -7,6 +7,6 @@ seen:
 heard:
   - Covering your ears does not help. The sound comes up through your feet.
 ---
-White, thin and long. It hums low as it swims, and whoever is nearest drifts off. Starsigns on their stones too.
+White, thin and long, they say, with a little lantern hanging in front of its head. It hums low as it swims, and whoever is nearest drifts off. Starsigns on their stones too.
 
 On nights when they cannot sleep, people by the sea hope that one of these will pass. Not two. After two, you do not get up.

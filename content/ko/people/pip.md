@@ -5,6 +5,7 @@ line: 귀 끝에 가시가 돋으면, 방금 그 말은 거짓말.
 group: folk
 land: wood
 scene: roots
+art: pip
 face: pip
 order: 10
 seen:

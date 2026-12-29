@@ -5,6 +5,7 @@ line: 다 타고 나서야 돌아오는 새.
 group: ancients
 land: fire
 scene: phoenix
+art: pyrrha
 face: phoenix
 sprite: leader_phoenix
 order: 2

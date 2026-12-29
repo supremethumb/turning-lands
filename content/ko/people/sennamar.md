@@ -5,6 +5,7 @@ line: 첫 노래가 첫 비가 되었다는 고래.
 group: ancients
 land: water
 scene: whale
+art: sennamar
 face: whale
 sprite: leader_whale
 order: 5

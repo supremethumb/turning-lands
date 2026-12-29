@@ -4,6 +4,7 @@ sub: 노란 두건을 쓴 사람
 line: 봤다는 사람은 많은데, 얼굴을 봤다는 사람은 없다.
 group: folk
 scene: warden
+art: warden
 face: warden
 order: 6
 seen:
@@ -11,7 +12,7 @@ seen:
 heard:
   - 등에 다섯 빛깔 바퀴를 지고 다닌대요.
   - 마지막 바퀴지기라고도 하고, 바퀴지기는 원래 하나뿐이라고도 해요.
-see: [world/dawn, people/starsigns]
+see: [world/dawn, signs]
 ---
 이 장은 자꾸 고쳐 써요. 만난 사람마다 말이 달라서요.
 

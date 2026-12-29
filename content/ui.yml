@@ -4,21 +4,34 @@ ko:
   short: 팁의 장부
   desc: 별자리 디펜스의 다섯 땅에서 보고 들은 것을 적은 장부. 인물, 짐승, 소문, 그리고 게임 속 움직임.
   menu: 메뉴
-  nav: {world: 땅, people: 사람들, beasts: 짐승들, rumors: 소문, motion: 움직임, story: 이야기}
+  nav: {signs: 별자리, people: 사람들, beasts: 짐승들, world: 땅, rumors: 소문, motion: 움직임, story: 이야기, games: 게임}
   sections:
+    signs: {title: 열두 별자리, line: "밤하늘에서 내려온 짐승 열둘. 부르면 돌 위에 내려와 앉는다."}
     world: {title: 다섯 땅, line: "바퀴 하나를 이루는 다섯 땅과, 그 처음 이야기."}
-    people: {title: 사람들, line: "만난 사람, 멀리서 본 대장, 하늘에서 내려온 별자리."}
+    people: {title: 사람들, line: "길에서 만난 사람과, 멀리서 본 대장."}
     beasts: {title: 짐승들, line: 길에서 만나면 먼저 비켜야 하는 것들.}
     rumors: {title: 소문, line: 본 적은 없고 듣기만 한 것들. 어른들은 적지 말라고 했어요.}
-  groups: {ancients: 다섯 대장, folk: 길에서 만난 사람들, signs: 열두 별자리}
+    games: {title: 게임, line: 이 장부에 적힌 이들이 나오는 게임입니다.}
+  groups: {ancients: 다섯 대장, folk: 길에서 만난 사람들}
+  genres: {tower-defense: 타워 디펜스}
+  facts: {genre: 장르, status: 상태, platform: 기기}
+  all: 모두
+  from: 나오는 게임
+  lives: 이 땅에 사는 이들
+  ingame: 게임 속 움직임
+  poke: "{} 건드려 보기"
+  forms:
+    title: 네 가지 모습
+    line: 앞의 둘은 처음 만나는 모습입니다. 그림자 둘은 게임에서 직접 깨워야 합니다.
+    names: [부르면, 한 번 깨우면, 두 번 깨우면, 마지막 모습]
   seen: 본 것
   heard: 들은 것
   see: 이어서 읽기
   prev: 앞 장
   next: 다음 장
   suns: 열 태양의 이름
-  bond: 사이좋은
-  clash: 다투는
+  bond: 사이좋은 둘
+  clash: 다투는 둘
   ko_only: 아직 옮기지 못한 장입니다.
   stage_label: 게임 속 움직임
   map_alt: 게임 속 {} 지도
@@ -31,8 +44,10 @@ ko:
   home:
     title: 팁의 장부
     sub: 바퀴가 멈춘 다섯 땅에서 보고 들은 것을 적습니다. 별자리 디펜스의 세계입니다.
-    open: 첫 장 펴기
-    tap: 물가의 별자리를 눌러 보세요
+    tap: 별자리를 눌러 보세요
+    pick_t: 누구부터 만날까요
+    pick: 작은 그림을 누르면 크게 일어섭니다.
+    read: 이 장 펴기
     who_t: 적는 사람은 팁이에요
     who: |
       늪지대 길드장 브람 나리의 조수예요. 다섯 땅 장삿길을 따라다니며, 밤마다 그날 본 것과 들은 것을 적어요.
@@ -80,21 +95,34 @@ en:
   desc: What was seen and heard in the five lands of The Turning Lands. People, beasts, rumours, and how they move in the game.
   search: "An illustrated world book for the pixel tower defence game The Turning Lands (별자리 디펜스), written as a ledger kept by an apprentice called Tibb. Read about five lands, five Ancients, twelve Starsigns, beasts and rumours in Korean or English. Pixel sprites walk and fight on the game's own maps, and there is a small playable battlefield. It has a sunset pixel sky and lined paper pages."
   menu: Menu
-  nav: {world: Lands, people: People, beasts: Beasts, rumors: Rumours, motion: Motion, story: Story}
+  nav: {signs: Starsigns, people: People, beasts: Beasts, world: Lands, rumors: Rumours, motion: Motion, story: Story, games: Games}
   sections:
+    signs: {title: The twelve Starsigns, line: "Twelve beasts that came down from the night sky. Call, and one settles on a stone."}
     world: {title: Five lands, line: "Five lands that make one Wheel, and the story of how it began."}
-    people: {title: People, line: "People I met, Ancients I saw from far away, and Starsigns that came down from the sky."}
+    people: {title: People, line: "People I met on the road, and Ancients I saw from far away."}
     beasts: {title: Beasts, line: "If you meet one on the road, you are the one who steps aside."}
     rumors: {title: Rumours, line: "Things I have only heard about. The grown-ups told me not to write them down."}
-  groups: {ancients: The five Ancients, folk: People on the road, signs: The twelve Starsigns}
+    games: {title: Games, line: The games where you can meet everyone in this ledger.}
+  groups: {ancients: The five Ancients, folk: People on the road}
+  genres: {tower-defense: Tower defence}
+  facts: {genre: Genre, status: Status, platform: Device}
+  all: All
+  from: Appears in
+  lives: Who lives in this land
+  ingame: How it moves in the game
+  poke: "Poke {}"
+  forms:
+    title: Four looks
+    line: The first two are how you first meet them. The two shadows are yours to wake in the game.
+    names: [When called, Woken once, Woken twice, The last look]
   seen: Seen
   heard: Heard
   see: Read next
   prev: Previous
   next: Next
   suns: The names of the ten Suns
-  bond: Gets along with
-  clash: Quarrels with
+  bond: Two that get along
+  clash: Two that quarrel
   ko_only: This page has not been translated yet.
   stage_label: Animation from the game
   map_alt: "Map of {} in the game"
@@ -107,8 +135,10 @@ en:
   home:
     title: Tibb's Ledger
     sub: What I saw and heard in five lands where the Wheel has stopped. This is the world of The Turning Lands.
-    open: Open the first page
-    tap: Tap a Starsign by the water
+    tap: Tap a Starsign
+    pick_t: Who shall we meet first?
+    pick: Tap a small picture and they stand up.
+    read: Open their page
     who_t: Tibb is the one writing
     who: |
       I am apprentice to Master Bramm, guildmaster of the Mirelands. I follow the trade roads through all five lands, and every night I write down what I saw and heard.
